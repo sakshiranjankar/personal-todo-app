@@ -1,6 +1,6 @@
 <div align="center">
 
-# ✅ TaskFlow: Personal To-Do App
+#  TaskFlow: Personal To-Do App
 
 **A secure multi-user task manager where every user sees only their own tasks.**
 
@@ -22,24 +22,24 @@ Full Stack Developer Internship Assignment for **GetFly Technologies**
 
 ---
 
-## 📖 Overview
+##  Overview
 
 **TaskFlow** is a full-stack personal task management web app that supports multiple users. Each user signs in to their own account and can access **only their own tasks**. Task ownership is enforced on the **backend for every operation**, so hiding tasks in the UI is not what protects them.
 
-## ✨ Features
+## Features
 
-| | Feature | Description |
-|---|---|---|
-| 🔐 | **User Accounts** | Registration, login and logout with JWT authentication |
-| 📝 | **Task Management** | Create, view, edit and delete personal tasks |
-| ✔️ | **Complete / Reopen** | Toggle a task between completed and pending |
-| 🏷️ | **Task Details** | Title, description, priority (Low / Medium / High) and due date and time |
-| 📊 | **Task Overview** | Dashboard with Pending, Completed, Overdue and Upcoming tasks |
-| 🔎 | **Search & Filter** | Search by title or description, filter by status and priority, and sort |
-| 👤 | **Profile** | View and update profile details and change password |
-| 🔒 | **Privacy** | Users can never view, edit, complete or delete another user's tasks |
+| Feature | Description |
+|---|---|
+| **User Accounts** | Registration, login and logout with JWT authentication |
+| **Task Management** | Create, view, edit and delete personal tasks |
+| **Complete / Reopen** | Toggle a task between completed and pending |
+| **Task Details** | Title, description, priority (Low / Medium / High) and due date and time |
+| **Task Overview** | Dashboard with Pending, Completed, Overdue and Upcoming tasks |
+| **Search & Filter** | Search by title or description, filter by status and priority, and sort |
+| **Profile** | View and update profile details and change password |
+| **Privacy** | Users can never view, edit, complete or delete another user's tasks |
 
-## 📸 Screenshots
+##  Screenshots
 
 <table>
   <tr>
@@ -55,7 +55,7 @@ Full Stack Developer Internship Assignment for **GetFly Technologies**
   </tr>
 </table>
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -64,7 +64,7 @@ Full Stack Developer Internship Assignment for **GetFly Technologies**
 | **Database** | MongoDB with Mongoose |
 | **Auth & Security** | JWT (JSON Web Tokens), bcrypt password hashing |
 
-## 🗂️ Project Structure
+##  Project Structure
 
 ```
 todo-app/
@@ -77,7 +77,7 @@ todo-app/
 └── .gitignore
 ```
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) v18 or higher
@@ -114,7 +114,7 @@ npm run dev
 ```
 The app runs on **http://localhost:5173**.
 
-## 🔑 Environment Variables
+##  Environment Variables
 
 **`backend/.env`**
 ```env
@@ -123,9 +123,9 @@ MONGO_URI=mongodb://127.0.0.1:27017/personal_todo_app
 JWT_SECRET=replace_with_a_long_random_secret
 ```
 
-> ⚠️ Never commit real credentials. `.env` files are listed in `.gitignore`. Only `.env.example` is tracked.
+>  Never commit real credentials. `.env` files are listed in `.gitignore`. Only `.env.example` is tracked.
 
-## 🔒 How User Accounts and Private Tasks Work
+##  How User Accounts and Private Tasks Work
 
 1. **Registration:** the password is hashed with **bcrypt** before it is stored. Plain-text passwords are never saved.
 2. **Login:** the server verifies credentials and returns a signed **JWT**. The frontend sends it with every request using an Axios interceptor.
@@ -141,7 +141,7 @@ JWT_SECRET=replace_with_a_long_random_secret
 
 This means a user can never view, edit, complete or delete another user's tasks, even by calling the API directly.
 
-## 🗄️ Database
+##  Database
 
 Data is stored in MongoDB (`personal_todo_app` database) in two collections:
 
@@ -150,7 +150,7 @@ Data is stored in MongoDB (`personal_todo_app` database) in two collections:
 
 <img src="docs/screenshots/database.png" width="800" alt="MongoDB Compass" />
 
-## 🔌 API Endpoints
+##  API Endpoints
 
 All task and profile endpoints require the header `Authorization: Bearer <token>`.
 
@@ -167,16 +167,14 @@ All task and profile endpoints require the header `Authorization: Bearer <token>
 | `PATCH` | `/api/tasks/:id/toggle` | Mark complete or reopen |
 | `DELETE` | `/api/tasks/:id` | Delete an own task |
 
-## 🧪 Testing Privacy Manually
+##  Testing Privacy Manually
 
 1. Register **User A** and create a few tasks.
 2. Log out and register **User B**.
 3. Confirm User B's task list is empty.
 4. Try calling User A's task ID with User B's token and confirm the API returns **404**.
 
-## 👤 Author
+##  Author
 
 Sakshi Ranjankar
 GitHub: [@sakshiranjankar](https://github.com/sakshiranjankar)
-
-Built as part of the GetFly Technologies internship assignment, December 2026.

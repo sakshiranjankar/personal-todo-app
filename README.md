@@ -50,7 +50,7 @@ Full Stack Developer Internship Assignment for **GetFly Technologies**
     <td align="center"><b>My Tasks</b><br /><img src="docs/screenshots/tasks.png" width="440" alt="My Tasks" /></td>
     <td align="center"><b>Add / Edit Task</b><br /><img src="docs/screenshots/task-modal.png" width="440" alt="Task Modal" /></td>
   </tr>
-  <tr>
+      <tr>
     <td align="center" colspan="2"><b>Profile</b><br /><img src="docs/screenshots/profile.png" width="440" alt="Profile" /></td>
   </tr>
 </table>
@@ -140,6 +140,15 @@ JWT_SECRET=replace_with_a_long_random_secret
 8. **Scope:** there is no admin login, no task sharing and no task assignment.
 
 This means a user can never view, edit, complete or delete another user's tasks, even by calling the API directly.
+
+## 🗄️ Database
+
+Data is stored in MongoDB (`personal_todo_app` database) in two collections:
+
+- **users**: name, email, bcrypt-hashed password, timestamps
+- **tasks**: title, description, priority, due date, completed status, and a `user` field referencing the owner
+
+<img src="docs/screenshots/database.png" width="800" alt="MongoDB Compass" />
 
 ## 🔌 API Endpoints
 
